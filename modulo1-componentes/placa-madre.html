@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placa madre · Componentes de la computadora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero hero-detalle">
+    <div class="contenedor">
+      <a class="volver" href="index.html">&larr; Todos los componentes</a>
+      <div class="detalle-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="5" height="5"/><path d="M15 7h2M15 10h2M7 15h10M7 18h6"/></svg></div>
+      <p class="etiqueta">Módulo 1 · Hardware I</p>
+      <h1>Placa madre</h1>
+      <p class="subtitulo">También llamada tarjeta madre o motherboard. Es el circuito principal de la computadora.</p>
+    </div>
+  </header>
+
+  <main class="contenedor angosto">
+
+    <section class="seccion">
+      <h2>¿Para qué sirve?</h2>
+      <p class="texto-grande">Interconecta y comunica todos los componentes: procesador, memoria, almacenamiento, tarjetas de expansión y puertos externos. Además contiene el firmware (BIOS/UEFI) que arranca el equipo.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>Explora la placa madre</h2>
+
+<div class="figura figura-doble explorable" data-figura="placa">
+  <svg viewBox="0 0 400 420" class="placa-svg" role="img" aria-label="Diagrama interactivo de una placa madre">
+    <rect x="5" y="5" width="390" height="410" rx="10" class="placa-base"/>
+    <path d="M70 120 H100 M205 105 H235 M150 155 V225 M240 232 H265 M300 200 V270 M320 300 H345" class="pista-cobre"/>
+    <g class="parte" tabindex="0" role="button" data-titulo="Panel de E/S trasero" data-texto="Son los puertos que se ven por detrás del gabinete: USB, red (RJ-45), audio y salidas de video."><rect x="15" y="20" width="50" height="150" rx="3"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Conector EPS (8 pines)" data-texto="Recibe energía directa de la fuente para alimentar al procesador."><rect x="110" y="22" width="55" height="16" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Socket del procesador" data-texto="Aquí se instala la CPU. Su tipo (por ejemplo, AM5 o LGA1700) define qué procesadores son compatibles."><rect x="100" y="55" width="105" height="100" rx="4"/><rect x="122" y="75" width="60" height="60" rx="2" class="detalle"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Ranuras de memoria (DIMM)" data-texto="Aquí se instalan los módulos de RAM. Para usar doble canal se ocupan las ranuras que indica el manual (normalmente la 2 y la 4)."><rect x="234" y="36" width="69" height="173" class="zona"/><rect x="240" y="40" width="9" height="165" rx="2"/><rect x="256" y="40" width="9" height="165" rx="2"/><rect x="272" y="40" width="9" height="165" rx="2"/><rect x="288" y="40" width="9" height="165" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Conector ATX de 24 pines" data-texto="Es la conexión principal de energía entre la fuente y la placa madre."><rect x="335" y="65" width="24" height="110" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Ranura PCIe x16" data-texto="Es la ranura más larga. Se usa para la tarjeta gráfica."><rect x="35" y="225" width="205" height="14" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Conector M.2" data-texto="Sirve para los SSD M.2 (NVMe o SATA). La unidad se fija con un tornillo pequeño."><rect x="55" y="262" width="150" height="18" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Ranura PCIe x1" data-texto="Es una ranura corta para tarjetas de red, sonido o Wi-Fi."><rect x="35" y="305" width="75" height="12" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Chipset" data-texto="Es el chip que administra las comunicaciones de la placa: USB, SATA y parte de las ranuras PCIe."><rect x="265" y="270" width="55" height="55" rx="4"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Puertos SATA" data-texto="Aquí se conectan los discos HDD y los SSD de 2.5 pulgadas mediante un cable de datos."><rect x="341" y="264" width="32" height="66" class="zona"/><rect x="345" y="268" width="24" height="14" rx="2"/><rect x="345" y="290" width="24" height="14" rx="2"/><rect x="345" y="312" width="24" height="14" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Batería CMOS" data-texto="Es una pila CR2032 que mantiene la hora y la configuración del BIOS cuando el equipo está desconectado."><circle cx="180" cy="365" r="22"/></g>
+  </svg>
+  <div class="figura-info" aria-live="polite">
+    <strong>Toca una parte de la placa</strong>
+    <p>Cada zona marcada es un componente o un conector. Explóralas para conocer su función.</p>
+  </div>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Formatos (tamaños)</h2>
+      <div class="tipos">
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="43.5" y="15.5" width="73" height="59" rx="3" class="d-suave d-linea"/><rect x="65.4" y="21.5" width="16.520000000000003" height="16.520000000000003" class="d-oscuro"/><rect x="48.5" y="52.08" width="51.099999999999994" height="3" class="d-acento"/></svg></div>
+          <span class="tipo-etiqueta">30.5 × 24.4 cm</span>
+          <h3>ATX</h3>
+          <p>El formato estándar de escritorio. Tiene más ranuras de expansión y de memoria.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="50.5" y="15.5" width="59" height="59" rx="3" class="d-suave d-linea"/><rect x="68.2" y="21.5" width="16.520000000000003" height="16.520000000000003" class="d-oscuro"/><rect x="55.5" y="52.08" width="41.3" height="3" class="d-acento"/></svg></div>
+          <span class="tipo-etiqueta">24.4 × 24.4 cm</span>
+          <h3>Micro-ATX</h3>
+          <p>Más compacta y económica. Es muy común en equipos de oficina.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="59.5" y="24.5" width="41" height="41" rx="3" class="d-suave d-linea"/><rect x="71.8" y="30.5" width="11.48" height="11.48" class="d-oscuro"/><rect x="64.5" y="49.92" width="28.7" height="3" class="d-acento"/></svg></div>
+          <span class="tipo-etiqueta">17 × 17 cm</span>
+          <h3>Mini-ITX</h3>
+          <p>Muy pequeña, con una sola ranura PCIe. Se usa en equipos compactos.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="43.5" y="5.5" width="73" height="79" rx="3" class="d-suave d-linea"/><rect x="65.4" y="11.5" width="20.44" height="20.44" class="d-oscuro"/><rect x="48.5" y="54.48" width="51.099999999999994" height="3" class="d-acento"/></svg></div>
+          <span class="tipo-etiqueta">30.5 × 33 cm</span>
+          <h3>E-ATX</h3>
+          <p>Extendida. Se usa en estaciones de trabajo y equipos de alto rendimiento.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Puertos del panel trasero</h2>
+
+<div class="figura figura-doble explorable">
+  <svg viewBox="0 0 300 200" role="img" aria-label="Panel trasero de puertos">
+    <rect x="10" y="10" width="280" height="180" rx="8" class="panel-io"/>
+    <g class="parte" tabindex="0" role="button" data-titulo="USB-A" data-texto="El puerto USB clásico y rectangular. USB 2.0 suele ser negro y USB 3.x azul. Sirve para teclado, mouse y memorias."><rect x="25" y="30" width="34" height="13" rx="2"/><rect x="25" y="50" width="34" height="13" rx="2"/><rect x="25" y="80" width="34" height="13" rx="2"/><rect x="25" y="100" width="34" height="13" rx="2"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="USB-C" data-texto="Es reversible: entra por ambos lados. Es más rápido y puede transmitir datos, video y energía."><rect x="25" y="135" width="34" height="12" rx="6"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Red RJ-45 (Ethernet)" data-texto="Conecta el cable de red. Su velocidad se mide en Mbps o Gbps (1 Gbps, 2.5 Gbps)."><path d="M80 30 h40 v32 h-10 v6 h-20 v-6 h-10 z"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="HDMI" data-texto="Es una salida de video y audio para monitores y televisores. Solo funciona si el procesador tiene gráficos integrados."><path d="M80 90 h44 v10 l-6 6 h-32 l-6 -6 z"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="DisplayPort" data-texto="Es una salida de video muy usada en monitores de PC. Tiene una esquina cortada."><path d="M80 125 h44 v16 h-38 l-6 -6 z"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Conectores de antena Wi-Fi" data-texto="Ahí se enroscan las antenas si la placa tiene Wi-Fi integrado."><circle cx="160" cy="45" r="9"/><circle cx="190" cy="45" r="9"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Audio" data-texto="Jacks de 3.5 mm. Verde: salida para parlantes o audífonos. Rosado: micrófono. Azul: entrada de línea."><circle cx="245" cy="40" r="10" class="jack-verde"/><circle cx="245" cy="70" r="10" class="jack-rosa"/><circle cx="245" cy="100" r="10" class="jack-azul"/></g>
+    <g class="parte" tabindex="0" role="button" data-titulo="Botón de BIOS Flashback / Clear CMOS" data-texto="Algunas placas lo incluyen: permite actualizar el BIOS o restablecerlo sin entrar al sistema."><rect x="155" y="130" width="40" height="20" rx="10"/></g>
+  </svg>
+  <div class="figura-info" aria-live="polite"><strong>Toca un puerto</strong><p>Así se ve la parte trasera de la placa madre, por detrás del gabinete.</p></div>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Qué debes revisar</h2>
+      <dl class="lista-revisar">
+        <div class="fila"><dt>Socket</dt><dd>Es la base donde se instala el procesador. Define qué procesadores son compatibles.</dd></div>
+        <div class="fila"><dt>Chipset</dt><dd>Controla las funciones de la placa: cantidad de puertos USB, carriles PCIe y si permite overclock.</dd></div>
+        <div class="fila"><dt>Ranuras DIMM</dt><dd>Es donde se instala la RAM. Indican la generación soportada (DDR4 o DDR5) y la capacidad máxima.</dd></div>
+        <div class="fila"><dt>Ranuras PCIe</dt><dd>Sirven para la tarjeta gráfica y otras tarjetas de expansión.</dd></div>
+        <div class="fila"><dt>M.2 y SATA</dt><dd>Son los conectores para las unidades de almacenamiento.</dd></div>
+        <div class="fila"><dt>BIOS/UEFI y batería CMOS</dt><dd>El firmware de arranque y la pila (CR2032) que conserva la configuración y la hora.</dd></div>
+      </dl>
+    </section>
+
+    <aside class="dato-clave">
+      <strong>Dato clave</strong>
+      <p>El socket debe coincidir con el procesador y las ranuras con el tipo de RAM. Siempre revisa la lista de compatibilidad del fabricante de la placa.</p>
+    </aside>
+
+    <nav class="nav-componentes" aria-label="Navegación entre componentes">
+      <a class="boton-secundario" href="gabinete.html">&larr; Gabinete</a>
+      <a class="boton-primario" href="procesador.html">Procesador &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>Instituto Tecnológico Neurocode · Soporte y mantenimiento de PC y laptops</p>
+  </footer>
+
+  <script src="animaciones.js"></script>
+</body>
+</html>

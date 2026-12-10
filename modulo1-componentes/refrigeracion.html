@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refrigeración · Componentes de la computadora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero hero-detalle">
+    <div class="contenedor">
+      <a class="volver" href="index.html">&larr; Todos los componentes</a>
+      <div class="detalle-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/><path d="M12 10.5c0-3 1-5 3-5.5M13.5 12c3 0 5 1 5.5 3M12 13.5c0 3-1 5-3 5.5M10.5 12c-3 0-5-1-5.5-3"/></svg></div>
+      <p class="etiqueta">Módulo 1 · Hardware I</p>
+      <h1>Refrigeración</h1>
+      <p class="subtitulo">Sistemas que disipan el calor que generan los componentes.</p>
+    </div>
+  </header>
+
+  <main class="contenedor angosto">
+
+    <section class="seccion">
+      <h2>¿Para qué sirve?</h2>
+      <p class="texto-grande">Mantiene el procesador, la GPU y el resto del equipo dentro de temperaturas seguras. El exceso de calor reduce el rendimiento y la vida útil.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>Simulador de temperatura</h2>
+
+<div class="figura" data-figura="temperatura">
+  <svg viewBox="0 0 600 280" role="img" aria-label="Simulación de refrigeración del procesador">
+    <rect x="40" y="245" width="440" height="18" rx="3" class="placa-mini"/>
+    <rect x="230" y="218" width="140" height="27" rx="3" class="cpu-chip"/>
+    <text x="300" y="237" class="svg-mini claro">CPU</text>
+    <rect x="235" y="211" width="130" height="7" class="pasta"/>
+    <rect x="220" y="193" width="160" height="18" rx="2" class="disipador"/>
+    <rect x="224" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="241" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="258" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="275" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="292" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="309" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="326" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="343" y="95" width="8" height="100" rx="2" class="disipador"/><rect x="360" y="95" width="8" height="100" rx="2" class="disipador"/>
+    <g transform="translate(170 145)">
+        <circle r="42" class="ventilador-marco"/>
+        <g class="aspas aspas-cpu">
+          <ellipse cx="0" cy="-19" rx="9" ry="19"/>
+          <ellipse cx="0" cy="-19" rx="9" ry="19" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-19" rx="9" ry="19" transform="rotate(240)"/>
+        </g>
+        <circle r="6" class="ventilador-centro"/>
+      </g>
+    <g class="aire-grupo">
+      <line x1="215" y1="120" x2="400" y2="120" class="aire"/>
+      <line x1="215" y1="145" x2="400" y2="145" class="aire"/>
+      <line x1="215" y1="170" x2="400" y2="170" class="aire"/>
+    </g>
+    <g class="calor-grupo">
+      <path d="M260 85 q 6 -10 0 -20 q -6 -10 0 -20" class="calor" style="animation-delay:0s"/>
+      <path d="M300 85 q 6 -10 0 -20 q -6 -10 0 -20" class="calor" style="animation-delay:.5s"/>
+      <path d="M340 85 q 6 -10 0 -20 q -6 -10 0 -20" class="calor" style="animation-delay:1s"/>
+    </g>
+    <rect x="500" y="40" width="24" height="200" rx="12" class="termo-tubo"/>
+    <rect x="504" y="44" width="16" height="192" rx="8" class="termo-nivel" id="termo-nivel"/>
+    <text x="512" y="268" class="svg-titulo" id="termo-texto">45 °C</text>
+  </svg>
+  <div class="controles">
+    <button class="boton-mini activo" data-accion="ventilador" aria-pressed="true">Ventilador: encendido</button>
+    <button class="boton-mini activo" data-accion="pasta" aria-pressed="true">Pasta térmica: aplicada</button>
+  </div>
+  <p class="figura-texto" aria-live="polite">El calor pasa del procesador a la pasta, luego al disipador, y el ventilador se lo lleva con el aire. Apaga el ventilador o quita la pasta para ver qué ocurre.</p>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Tipos</h2>
+      <div class="tipos">
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="38" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="50" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="62" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="74" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="86" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="98" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="110" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="122" y="15" width="7" height="55" rx="1" class="d-gris"/><rect x="34" y="70" width="92" height="8" class="d-gris"/></svg></div>
+          <span class="tipo-etiqueta">Solo disipador</span>
+          <h3>Pasiva</h3>
+          <p>Son aletas de metal sin ventilador. Es silenciosa y se usa en componentes de bajo consumo.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="70" y="8" width="4" height="66" class="d-gris"/><rect x="78" y="8" width="4" height="66" class="d-gris"/><rect x="86" y="8" width="4" height="66" class="d-gris"/><rect x="94" y="8" width="4" height="66" class="d-gris"/><rect x="102" y="8" width="4" height="66" class="d-gris"/><rect x="110" y="8" width="4" height="66" class="d-gris"/><rect x="118" y="8" width="4" height="66" class="d-gris"/><circle cx="50" cy="41" r="26" class="d-blanco d-linea"/><path d="M50 22 v38 M31 41 h38" class="d-linea-fina"/><rect x="60" y="74" width="66" height="8" class="d-oscuro"/></svg></div>
+          <span class="tipo-etiqueta">Disipador + ventilador</span>
+          <h3>Por aire</h3>
+          <p>Es la más común. Puede ser de torre (alto rendimiento) o de perfil bajo.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="10" y="8" width="60" height="28" rx="3" class="d-gris"/><circle cx="25" cy="22" r="9" class="d-blanco d-linea"/><circle cx="55" cy="22" r="9" class="d-blanco d-linea"/><path d="M40 36 C40 60 100 40 110 58 M48 36 C48 66 104 48 118 58" class="d-cable"/><rect x="100" y="58" width="30" height="24" rx="4" class="d-oscuro"/></svg></div>
+          <span class="tipo-etiqueta">Todo en uno</span>
+          <h3>Líquida AIO</h3>
+          <p>Es un circuito cerrado con bomba, tubos y radiador de 120, 240 o 360 mm. No necesita mantenimiento.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="15" y="10" width="22" height="50" rx="8" class="d-suave d-linea"/><rect x="18" y="30" width="16" height="27" rx="6" class="d-celeste"/><path d="M37 30 H70 V60 H110 M37 50 H60 V75 H130" class="d-tubo"/><rect x="62" y="20" width="40" height="22" rx="3" class="d-gris"/><rect x="104" y="64" width="38" height="20" rx="3" class="d-oscuro"/></svg></div>
+          <span class="tipo-etiqueta">Custom loop</span>
+          <h3>Líquida personalizada</h3>
+          <p>Se arma por piezas. Ofrece el máximo rendimiento, pero requiere experiencia y mantenimiento.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Cómo se mide</h2>
+
+<div class="figura">
+  <p class="deco-titulo">Temperaturas de un procesador (aproximadas)</p>
+  <div class="termometro">
+    <div class="zona-t frio" style="--w:30%"><strong>30–50 °C</strong><span>En reposo</span></div>
+    <div class="zona-t normal" style="--w:35%"><strong>60–80 °C</strong><span>Trabajando</span></div>
+    <div class="zona-t alto" style="--w:20%"><strong>85–95 °C</strong><span>Muy alta</span></div>
+    <div class="zona-t peligro" style="--w:15%"><strong>+95 °C</strong><span>Se protege</span></div>
+  </div>
+  <p class="figura-texto">Cada fabricante indica una temperatura máxima (Tj max). Al acercarse a ella, el procesador baja su velocidad para no dañarse.</p>
+</div>
+<div class="figura">
+  <p class="deco-titulo">Tamaños de radiador (refrigeración líquida)</p>
+  <div class="radiadores">
+    <figure><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="59" y="18" width="42" height="44" rx="4" class="d-gris"/><circle cx="80" cy="40" r="17" class="d-blanco d-linea"/><circle cx="80" cy="40" r="4" class="d-oscuro"/></svg><figcaption><strong>120 mm</strong> 1 ventilador</figcaption></figure><figure><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="38" y="18" width="84" height="44" rx="4" class="d-gris"/><circle cx="59" cy="40" r="17" class="d-blanco d-linea"/><circle cx="59" cy="40" r="4" class="d-oscuro"/><circle cx="101" cy="40" r="17" class="d-blanco d-linea"/><circle cx="101" cy="40" r="4" class="d-oscuro"/></svg><figcaption><strong>240 mm</strong> 2 ventiladores · el más común</figcaption></figure><figure><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="17" y="18" width="126" height="44" rx="4" class="d-gris"/><circle cx="38" cy="40" r="17" class="d-blanco d-linea"/><circle cx="38" cy="40" r="4" class="d-oscuro"/><circle cx="80" cy="40" r="17" class="d-blanco d-linea"/><circle cx="80" cy="40" r="4" class="d-oscuro"/><circle cx="122" cy="40" r="17" class="d-blanco d-linea"/><circle cx="122" cy="40" r="4" class="d-oscuro"/></svg><figcaption><strong>360 mm</strong> 3 ventiladores · máximo rendimiento</figcaption></figure>
+  </div>
+  <p class="figura-texto">Los ventiladores se miden en <strong>mm</strong> (tamaño), <strong>RPM</strong> (vueltas por minuto), <strong>CFM</strong> (aire que mueven) y <strong>dBA</strong> (ruido).</p>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Qué debes revisar</h2>
+      <dl class="lista-revisar">
+        <div class="fila"><dt>Pasta térmica</dt><dd>Rellena las imperfecciones entre el procesador y el disipador. Se cambia cada vez que se retira el disipador.</dd></div>
+        <div class="fila"><dt>Compatibilidad</dt><dd>El disipador debe soportar el socket y caber en el gabinete (altura máxima).</dd></div>
+        <div class="fila"><dt>Ventiladores</dt><dd>Los tamaños comunes son 120 y 140 mm. Los de 4 pines (PWM) permiten controlar la velocidad.</dd></div>
+        <div class="fila"><dt>Flujo de aire</dt><dd>Debe haber ventiladores que metan aire y otros que lo saquen.</dd></div>
+        <div class="fila"><dt>Limpieza</dt><dd>El polvo es aislante térmico. Limpia filtros y disipadores con regularidad.</dd></div>
+      </dl>
+    </section>
+
+    <aside class="dato-clave">
+      <strong>Dato clave</strong>
+      <p>La cantidad correcta de pasta térmica es un punto del tamaño de un grano de arroz o de un guisante en el centro. Al instalar el disipador, la presión la distribuye.</p>
+    </aside>
+
+    <nav class="nav-componentes" aria-label="Navegación entre componentes">
+      <a class="boton-secundario" href="tarjeta-grafica.html">&larr; Tarjeta gráfica</a>
+      <a class="boton-primario" href="gabinete.html">Gabinete &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>Instituto Tecnológico Neurocode · Soporte y mantenimiento de PC y laptops</p>
+  </footer>
+
+  <script src="animaciones.js"></script>
+</body>
+</html>

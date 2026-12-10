@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuente de poder · Componentes de la computadora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero hero-detalle">
+    <div class="contenedor">
+      <a class="volver" href="index.html">&larr; Todos los componentes</a>
+      <div class="detalle-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 8l-3 4.5h4L11 17"/></svg></div>
+      <p class="etiqueta">Módulo 1 · Hardware I</p>
+      <h1>Fuente de poder</h1>
+      <p class="subtitulo">La PSU (Power Supply Unit) convierte la corriente del tomacorriente en la que usa la PC.</p>
+    </div>
+  </header>
+
+  <main class="contenedor angosto">
+
+    <section class="seccion">
+      <h2>¿Para qué sirve?</h2>
+      <p class="texto-grande">Transforma la corriente alterna (AC) de la pared en corriente directa (DC) de +12 V, +5 V y +3.3 V, y la distribuye a cada componente.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>De la pared a tus componentes</h2>
+
+<div class="figura" data-figura="fuente">
+  <svg viewBox="0 0 600 220" role="img" aria-label="La fuente convierte corriente alterna en corriente directa">
+    <text x="90" y="40" class="svg-titulo">Pared</text>
+    <text x="90" y="58" class="svg-sub">120 V AC (alterna)</text>
+    <path d="M10 110 Q 30 65 50 110 T 90 110 T 130 110 T 170 110" class="onda-ac"/>
+    <rect x="190" y="55" width="140" height="110" rx="12" class="bloque"/>
+    <g transform="translate(260 110)">
+        <circle r="34" class="ventilador-marco"/>
+        <g class="aspas">
+          <ellipse cx="0" cy="-15" rx="7" ry="15"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(240)"/>
+        </g>
+        <circle r="5" class="ventilador-centro"/>
+      </g>
+    <text x="260" y="190" class="svg-titulo">Fuente</text>
+    <line x1="330" y1="70" x2="470" y2="70" class="linea-dc dc12"/>
+    <line x1="330" y1="110" x2="470" y2="110" class="linea-dc dc5"/>
+    <line x1="330" y1="150" x2="470" y2="150" class="linea-dc dc3"/>
+    <text x="478" y="66" class="svg-etiqueta">+12 V</text><text x="478" y="82" class="svg-sub izq">CPU y GPU</text>
+    <text x="478" y="106" class="svg-etiqueta">+5 V</text><text x="478" y="122" class="svg-sub izq">USB y discos</text>
+    <text x="478" y="146" class="svg-etiqueta">+3.3 V</text><text x="478" y="162" class="svg-sub izq">memoria y chips</text>
+  </svg>
+  <p class="figura-texto">La corriente alterna cambia de dirección 60 veces por segundo (la onda). La fuente la convierte en corriente directa estable (las líneas rectas) y la reparte en tres voltajes.</p>
+</div>
+<div class="figura calculadora" data-figura="watts">
+  <h4 class="figura-subtitulo">Calcula la fuente que necesitas</h4>
+  <div class="calc-campos">
+    <label>Procesador
+      <select><option value="65">Básico (65 W)</option><option value="125" selected>Gama media (125 W)</option><option value="250">Alto rendimiento (250 W)</option></select>
+    </label>
+    <label>Tarjeta gráfica
+      <select><option value="0">Integrada (0 W)</option><option value="150" selected>Media (150 W)</option><option value="300">Alta (300 W)</option><option value="450">Tope de gama (450 W)</option></select>
+    </label>
+    <label>Unidades de almacenamiento
+      <select><option value="10" selected>1 unidad</option><option value="20">2 unidades</option><option value="40">4 unidades</option></select>
+    </label>
+  </div>
+  <div class="calc-resultado">
+    <div><span class="calc-numero" id="calc-consumo">0 W</span><span class="calc-texto">consumo estimado</span></div>
+    <div class="destacado"><span class="calc-numero" id="calc-fuente">0 W</span><span class="calc-texto">fuente recomendada</span></div>
+  </div>
+  <p class="figura-nota">Incluye 75 W para la placa, la RAM y los ventiladores, más un margen del 30 % redondeado a la siguiente fuente comercial.</p>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Tipos</h2>
+      <div class="tipos">
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="30" y="10" width="100" height="70" rx="5" class="d-gris"/><circle cx="80" cy="45" r="27" class="d-blanco d-linea"/><path d="M60 45 h40 M80 25 v40 M66 31 l28 28 M94 31 l-28 28" class="d-linea-fina"/></svg></div>
+          <span class="tipo-etiqueta">Estándar</span>
+          <h3>ATX</h3>
+          <p>Es el formato de los gabinetes de escritorio comunes.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="50" y="20" width="62" height="50" rx="5" class="d-gris"/><circle cx="81" cy="45" r="18" class="d-blanco d-linea"/><text x="81" y="86" class="d-texto">más pequeña</text></svg></div>
+          <span class="tipo-etiqueta">Compacta</span>
+          <h3>SFX</h3>
+          <p>Es más pequeña. Se usa en gabinetes Mini-ITX.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="20" y="20" width="60" height="50" rx="5" class="d-gris"/><path d="M80 30 C110 30 105 10 140 12 M80 40 C115 40 110 35 145 38 M80 50 C110 55 120 60 145 62 M80 60 C105 70 110 80 140 82" class="d-cable"/></svg></div>
+          <span class="tipo-etiqueta">Cables fijos</span>
+          <h3>No modular</h3>
+          <p>Es más económica, pero los cables que sobran estorban el flujo de aire.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="20" y="20" width="60" height="50" rx="5" class="d-gris"/><rect x="88" y="26" width="16" height="14" rx="2" class="d-blanco d-linea"/><rect x="110" y="26" width="16" height="14" rx="2" class="d-blanco d-linea"/><rect x="132" y="26" width="16" height="14" rx="2" class="d-blanco d-linea"/><rect x="88" y="48" width="16" height="14" rx="2" class="d-blanco d-linea"/><rect x="110" y="48" width="16" height="14" rx="2" class="d-blanco d-linea"/><rect x="132" y="48" width="16" height="14" rx="2" class="d-blanco d-linea"/><text x="110" y="86" class="d-texto">conectas solo lo necesario</text></svg></div>
+          <span class="tipo-etiqueta">Cables desmontables</span>
+          <h3>Modular / semimodular</h3>
+          <p>Solo conectas los cables que necesitas, así que el montaje queda más ordenado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Conectores y eficiencia</h2>
+
+<div class="figura figura-doble explorable">
+  <svg viewBox="0 0 330 210" role="img" aria-label="Conectores de la fuente de poder">
+    <g class="parte" tabindex="0" role="button" data-titulo="ATX 24 pines" data-texto="Es el conector más grande. Alimenta a la placa madre. Tiene 2 filas de 12 pines."><rect x="10" y="20" width="140" height="34" rx="4" class="caja"/><rect x="15" y="25" width="9" height="9" rx="1.5"/><rect x="15" y="36" width="9" height="9" rx="1.5"/><rect x="26" y="25" width="9" height="9" rx="1.5"/><rect x="26" y="36" width="9" height="9" rx="1.5"/><rect x="37" y="25" width="9" height="9" rx="1.5"/><rect x="37" y="36" width="9" height="9" rx="1.5"/><rect x="48" y="25" width="9" height="9" rx="1.5"/><rect x="48" y="36" width="9" height="9" rx="1.5"/><rect x="59" y="25" width="9" height="9" rx="1.5"/><rect x="59" y="36" width="9" height="9" rx="1.5"/><rect x="70" y="25" width="9" height="9" rx="1.5"/><rect x="70" y="36" width="9" height="9" rx="1.5"/><rect x="81" y="25" width="9" height="9" rx="1.5"/><rect x="81" y="36" width="9" height="9" rx="1.5"/><rect x="92" y="25" width="9" height="9" rx="1.5"/><rect x="92" y="36" width="9" height="9" rx="1.5"/><rect x="103" y="25" width="9" height="9" rx="1.5"/><rect x="103" y="36" width="9" height="9" rx="1.5"/><rect x="114" y="25" width="9" height="9" rx="1.5"/><rect x="114" y="36" width="9" height="9" rx="1.5"/><rect x="125" y="25" width="9" height="9" rx="1.5"/><rect x="125" y="36" width="9" height="9" rx="1.5"/><rect x="136" y="25" width="9" height="9" rx="1.5"/><rect x="136" y="36" width="9" height="9" rx="1.5"/></g>
+    <text x="80" y="70" class="svg-sub">ATX 24</text>
+    <g class="parte" tabindex="0" role="button" data-titulo="EPS 8 pines (4+4)" data-texto="Alimenta al procesador. Se conecta arriba a la izquierda de la placa. Se puede separar en dos de 4."><rect x="180" y="20" width="56" height="34" rx="4" class="caja"/><rect x="186" y="25" width="9" height="9" rx="1.5"/><rect x="186" y="36" width="9" height="9" rx="1.5"/><rect x="197" y="25" width="9" height="9" rx="1.5"/><rect x="197" y="36" width="9" height="9" rx="1.5"/><rect x="208" y="25" width="9" height="9" rx="1.5"/><rect x="208" y="36" width="9" height="9" rx="1.5"/><rect x="219" y="25" width="9" height="9" rx="1.5"/><rect x="219" y="36" width="9" height="9" rx="1.5"/></g>
+    <text x="208" y="70" class="svg-sub">EPS 8</text>
+    <g class="parte" tabindex="0" role="button" data-titulo="PCIe 6+2 pines" data-texto="Alimenta la tarjeta gráfica. La parte de 2 pines se separa para usarlo como 6 u 8 pines."><rect x="10" y="100" width="40" height="34" rx="4" class="caja"/><rect x="15" y="105" width="9" height="9" rx="1.5"/><rect x="15" y="116" width="9" height="9" rx="1.5"/><rect x="26" y="105" width="9" height="9" rx="1.5"/><rect x="26" y="116" width="9" height="9" rx="1.5"/><rect x="37" y="105" width="9" height="9" rx="1.5"/><rect x="37" y="116" width="9" height="9" rx="1.5"/><rect x="54" y="100" width="18" height="34" rx="4" class="caja"/><rect x="58" y="105" width="9" height="9" rx="1.5"/><rect x="58" y="116" width="9" height="9" rx="1.5"/></g>
+    <text x="40" y="150" class="svg-sub">PCIe 6+2</text>
+    <g class="parte" tabindex="0" role="button" data-titulo="12V-2x6 (16 pines)" data-texto="Es el conector de las tarjetas gráficas recientes. Lleva hasta 600 W. Debe entrar completo, hasta el clic."><rect x="95" y="100" width="76" height="34" rx="4" class="caja"/><rect x="100" y="112" width="8" height="8" rx="1.5"/><rect x="100" y="123" width="8" height="8" rx="1.5"/><rect x="111" y="112" width="8" height="8" rx="1.5"/><rect x="111" y="123" width="8" height="8" rx="1.5"/><rect x="122" y="112" width="8" height="8" rx="1.5"/><rect x="122" y="123" width="8" height="8" rx="1.5"/><rect x="133" y="112" width="8" height="8" rx="1.5"/><rect x="133" y="123" width="8" height="8" rx="1.5"/><rect x="144" y="112" width="8" height="8" rx="1.5"/><rect x="144" y="123" width="8" height="8" rx="1.5"/><rect x="155" y="112" width="8" height="8" rx="1.5"/><rect x="155" y="123" width="8" height="8" rx="1.5"/><rect x="104" y="103" width="5" height="5"/><rect x="117" y="103" width="5" height="5"/><rect x="130" y="103" width="5" height="5"/><rect x="143" y="103" width="5" height="5"/></g>
+    <text x="133" y="150" class="svg-sub">12V-2x6</text>
+    <g class="parte" tabindex="0" role="button" data-titulo="SATA" data-texto="Alimenta discos HDD, SSD de 2.5 pulgadas y unidades ópticas. Tiene forma de L plana."><path d="M200 110 h70 v18 h-62 v-8 h-8 z" class="caja"/></g>
+    <text x="235" y="150" class="svg-sub">SATA</text>
+    <g class="parte" tabindex="0" role="button" data-titulo="Molex 4 pines" data-texto="Es un conector antiguo. Hoy se usa poco: algunos ventiladores o accesorios."><path d="M285 105 h34 v26 h-34 l-4 -6 v-14 z" class="caja"/><circle cx="292" cy="118" r="3"/><circle cx="300" cy="118" r="3"/><circle cx="308" cy="118" r="3"/><circle cx="315" cy="118" r="3"/></g>
+    <text x="302" y="150" class="svg-sub">Molex</text>
+  </svg>
+  <div class="figura-info" aria-live="polite"><strong>Toca un conector</strong><p>Cada conector tiene una forma única para que no se pueda conectar en el lugar equivocado.</p></div>
+</div>
+<div class="figura" data-figura="eficiencia">
+  <p class="deco-titulo">Eficiencia 80 PLUS: ¿cuánta energía se pierde?</p>
+  <div class="controles">
+    <button class="boton-mini" data-ef="80">White 80 %</button>
+    <button class="boton-mini" data-ef="85">Bronze 85 %</button>
+    <button class="boton-mini activo" data-ef="90">Gold 90 %</button>
+    <button class="boton-mini" data-ef="94">Titanium 94 %</button>
+  </div>
+  <div class="barras">
+    <div class="barra-fila"><span class="barra-etq">Toma de la pared</span><div class="barra-pista"><span class="barra-valor" id="ef-pared"></span></div><span class="barra-num" id="ef-pared-n"></span></div>
+    <div class="barra-fila"><span class="barra-etq">Llega a la PC</span><div class="barra-pista"><span class="barra-valor" id="ef-util"></span></div><span class="barra-num">400 W</span></div>
+    <div class="barra-fila"><span class="barra-etq">Se pierde en calor</span><div class="barra-pista"><span class="barra-valor peligro" id="ef-calor"></span></div><span class="barra-num" id="ef-calor-n"></span></div>
+  </div>
+  <p class="figura-texto"><strong>Potencia (W) = Voltaje (V) × Corriente (A)</strong>. Ejemplo: 12 V × 10 A = 120 W. Una fuente más eficiente gasta menos electricidad y se calienta menos.</p>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Qué debes revisar</h2>
+      <dl class="lista-revisar">
+        <div class="fila"><dt>Potencia (W)</dt><dd>Debe cubrir el consumo total del equipo con un margen de 20 a 30 %.</dd></div>
+        <div class="fila"><dt>Certificación 80 PLUS</dt><dd>Indica la eficiencia: Bronze ≈ 85 %, Gold ≈ 90 % y Titanium ≈ 94 %.</dd></div>
+        <div class="fila"><dt>ATX 24 pines</dt><dd>Es el conector principal de la placa madre.</dd></div>
+        <div class="fila"><dt>EPS 8 pines (4+4)</dt><dd>Alimenta al procesador.</dd></div>
+        <div class="fila"><dt>PCIe 6+2 / 12V-2x6</dt><dd>Alimentan la tarjeta gráfica. El 12V-2x6 (16 pines) se usa en las GPU recientes.</dd></div>
+        <div class="fila"><dt>SATA</dt><dd>Alimenta los discos y otros dispositivos.</dd></div>
+      </dl>
+    </section>
+
+    <aside class="dato-clave">
+      <strong>Dato clave</strong>
+      <p>Nunca abras una fuente de poder: sus capacitores pueden guardar una carga peligrosa incluso desconectada. Si falla, se reemplaza completa.</p>
+    </aside>
+
+    <nav class="nav-componentes" aria-label="Navegación entre componentes">
+      <a class="boton-secundario" href="almacenamiento.html">&larr; Almacenamiento</a>
+      <a class="boton-primario" href="tarjeta-grafica.html">Tarjeta gráfica &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>Instituto Tecnológico Neurocode · Soporte y mantenimiento de PC y laptops</p>
+  </footer>
+
+  <script src="animaciones.js"></script>
+</body>
+</html>

@@ -1,24 +1,71 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Módulo 1 · Componentes de la computadora</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;background:#f4f6fa;color:#0d1626;padding:24px;box-sizing:border-box}
-.box{max-width:560px;background:#fff;border:1px solid #dfe4ee;border-radius:20px;padding:36px;box-shadow:0 20px 40px -24px rgba(15,37,71,.4)}
-h1{font-family:Outfit,sans-serif;color:#0f2547;margin:0 0 12px}
-p{color:#56627a;line-height:1.6}
-code{background:#f4f6fa;border:1px solid #dfe4ee;border-radius:6px;padding:1px 6px}
-a{display:inline-block;margin-top:14px;background:#c9a227;color:#0f2547;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:999px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Componentes de la computadora · Módulo 1</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="box">
-  <h1>Módulo 1: Componentes</h1>
-  <p>Este módulo todavía no está cargado. Reemplaza este archivo por tu página <code>modulo1-componentes</code>, con el nombre <code>index.html</code>, dentro de esta misma carpeta.</p>
-  <a href="../index.html">← Volver al inicio</a>
-</div>
+
+  <header class="hero">
+    <div class="contenedor">
+      <p class="etiqueta">Módulo 1 · Hardware I</p>
+      <h1>Componentes de la computadora</h1>
+      <p class="subtitulo">Elige un componente para conocer qué es, sus tipos y qué debes revisar.</p>
+
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Cada tarjeta es un enlace (<a>) a la página de su componente -->
+    <section id="grid" class="grid" aria-label="Componentes de la PC">
+      <a class="tarjeta" href="placa-madre.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="5" height="5"/><path d="M15 7h2M15 10h2M7 15h10M7 18h6"/></svg></div>
+        <h2>Placa madre</h2>
+        <p>La base que conecta todo</p>
+      </a>
+      <a class="tarjeta" href="procesador.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <h2>Procesador</h2>
+        <p>El cerebro del equipo</p>
+      </a>
+      <a class="tarjeta" href="memoria-ram.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1"/><path d="M6 10v3M10 10v3M14 10v3M18 10v3M5 16v2M9 16v2M15 16v2M19 16v2"/></svg></div>
+        <h2>Memoria RAM</h2>
+        <p>Memoria de trabajo</p>
+      </a>
+      <a class="tarjeta" href="almacenamiento.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="11" r="0.8"/><path d="M7 17h2"/></svg></div>
+        <h2>Almacenamiento</h2>
+        <p>Donde se guardan los datos</p>
+      </a>
+      <a class="tarjeta" href="fuente-de-poder.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 8l-3 4.5h4L11 17"/></svg></div>
+        <h2>Fuente de poder</h2>
+        <p>Energía para todo el sistema</p>
+      </a>
+      <a class="tarjeta" href="tarjeta-grafica.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="11" rx="1.5"/><circle cx="8" cy="11.5" r="3"/><circle cx="16" cy="11.5" r="3"/><path d="M5 17v2h8v-2"/></svg></div>
+        <h2>Tarjeta gráfica</h2>
+        <p>Procesa la imagen</p>
+      </a>
+      <a class="tarjeta" href="refrigeracion.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/><path d="M12 10.5c0-3 1-5 3-5.5M13.5 12c3 0 5 1 5.5 3M12 13.5c0 3-1 5-3 5.5M10.5 12c-3 0-5-1-5.5-3"/></svg></div>
+        <h2>Refrigeración</h2>
+        <p>Controla la temperatura</p>
+      </a>
+      <a class="tarjeta" href="gabinete.html">
+        <div class="tarjeta-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 6h6M9 9h6"/><circle cx="12" cy="17" r="1.5"/></svg></div>
+        <h2>Gabinete</h2>
+        <p>La estructura que protege</p>
+      </a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Instituto Tecnológico Neurocode · Soporte y mantenimiento de PC y laptops</p>
+  </footer>
+
 </body>
 </html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procesador · Componentes de la computadora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero hero-detalle">
+    <div class="contenedor">
+      <a class="volver" href="index.html">&larr; Todos los componentes</a>
+      <div class="detalle-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+      <p class="etiqueta">Módulo 1 · Hardware I</p>
+      <h1>Procesador</h1>
+      <p class="subtitulo">La CPU (Unidad Central de Procesamiento) ejecuta las instrucciones de los programas.</p>
+    </div>
+  </header>
+
+  <main class="contenedor angosto">
+
+    <section class="seccion">
+      <h2>¿Para qué sirve?</h2>
+      <p class="texto-grande">Realiza los cálculos y las operaciones lógicas, y coordina el trabajo del resto del sistema. Todo lo que hace la computadora pasa por el procesador.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>Cómo trabaja: el ciclo de instrucción</h2>
+
+<div class="figura" data-figura="ciclo">
+  <svg viewBox="0 0 600 240" role="img" aria-label="Animación del ciclo de instrucción del procesador">
+    <rect x="20" y="70" width="130" height="100" rx="12" class="bloque"/>
+    <text x="85" y="115" class="svg-titulo">RAM</text>
+    <text x="85" y="137" class="svg-sub">instrucciones</text>
+    <text x="85" y="152" class="svg-sub">y datos</text>
+    <line x1="150" y1="120" x2="340" y2="120" class="bus"/>
+    <text x="245" y="108" class="svg-sub">bus de datos</text>
+    <rect x="340" y="15" width="240" height="210" rx="14" class="bloque bloque-cpu"/>
+    <text x="460" y="42" class="svg-titulo">CPU</text>
+    <g class="paso" data-paso="0"><rect x="360" y="55" width="200" height="34" rx="8"/><text x="460" y="77">1 · Buscar</text></g>
+    <g class="paso" data-paso="1"><rect x="360" y="95" width="200" height="34" rx="8"/><text x="460" y="117">2 · Decodificar</text></g>
+    <g class="paso" data-paso="2"><rect x="360" y="135" width="200" height="34" rx="8"/><text x="460" y="157">3 · Ejecutar</text></g>
+    <g class="paso" data-paso="3"><rect x="360" y="175" width="200" height="34" rx="8"/><text x="460" y="197">4 · Guardar</text></g>
+    <g class="dato"><circle cx="150" cy="120" r="10"/></g>
+  </svg>
+  <p class="figura-texto" aria-live="polite">El procesador repite este ciclo miles de millones de veces por segundo.</p>
+  <div class="controles">
+    <button class="boton-mini" data-accion="pausa">❚❚ Pausar</button>
+  </div>
+  <p class="figura-nota">Un procesador de 3 GHz realiza 3000 millones de ciclos por segundo. Aquí lo vemos en cámara muy lenta.</p>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Tipos</h2>
+      <div class="tipos">
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="45" y="10" width="70" height="70" rx="4" class="d-verde"/><rect x="55" y="20" width="50" height="50" rx="3" class="d-gris"/><text x="80" y="50" class="d-texto">IHS</text></svg></div>
+          <span class="tipo-etiqueta">Intel Core · AMD Ryzen</span>
+          <h3>Escritorio</h3>
+          <p>Se instalan en un socket y se pueden reemplazar. Tienen mayor potencia y consumo.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="35" y="22" width="90" height="46" rx="3" class="d-verde"/><rect x="62" y="32" width="36" height="26" rx="2" class="d-oscuro"/><text x="80" y="82" class="d-texto">soldado (BGA)</text></svg></div>
+          <span class="tipo-etiqueta">Bajo consumo</span>
+          <h3>Portátil</h3>
+          <p>Normalmente vienen soldados a la placa. Priorizan la eficiencia y la duración de la batería.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="30" y="5" width="100" height="80" rx="4" class="d-verde"/><rect x="42" y="15" width="76" height="60" rx="3" class="d-gris"/><text x="80" y="50" class="d-texto">muchos núcleos</text></svg></div>
+          <span class="tipo-etiqueta">Intel Xeon · AMD EPYC</span>
+          <h3>Servidor</h3>
+          <p>Tienen muchos núcleos, soportan memoria ECC y están diseñados para trabajar 24/7.</p>
+        </article>
+        <article class="tipo">
+          <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="40" y="10" width="80" height="70" rx="4" class="d-suave d-linea"/><rect x="48" y="18" width="16" height="13" rx="2" class="d-oscuro"/><rect x="68" y="18" width="16" height="13" rx="2" class="d-oscuro"/><rect x="48" y="35" width="16" height="13" rx="2" class="d-oscuro"/><rect x="68" y="35" width="16" height="13" rx="2" class="d-oscuro"/><rect x="48" y="52" width="16" height="13" rx="2" class="d-oscuro"/><rect x="68" y="52" width="16" height="13" rx="2" class="d-oscuro"/><rect x="90" y="18" width="23" height="47" rx="2" class="d-acento"/><text x="101" y="76" class="d-texto">GPU</text></svg></div>
+          <span class="tipo-etiqueta">iGPU</span>
+          <h3>Con o sin gráficos integrados</h3>
+          <p>Algunos incluyen una GPU básica. Sin ella, el equipo necesita una tarjeta gráfica dedicada.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Cómo leer el nombre de un procesador</h2>
+
+<div class="figura decodificador">
+  <p class="deco-titulo">Toca cada parte del nombre</p>
+  <div class="deco-fila">
+    <span class="deco-marca">Intel</span>
+    <button class="seg " data-titulo="Marca" data-texto="Core es la familia de procesadores para PC de Intel.">Core</button>
+    <button class="seg " data-titulo="Gama" data-texto="i3 = básica · i5 = media · i7 = alta · i9 = tope de gama. A mayor número, más núcleos y rendimiento.">i7</button>
+    <span class="deco-sep">-</span>
+    <button class="seg acento" data-titulo="Generación" data-texto="14 = 14.ª generación. Una generación más nueva suele ser más eficiente.">14</button>
+    <button class="seg " data-titulo="Modelo" data-texto="Dentro de la misma generación y gama, un número mayor indica más rendimiento.">700</button>
+    <button class="seg acento" data-titulo="Sufijo" data-texto="K = desbloqueado para overclock · F = sin gráficos integrados · H = laptop de alto rendimiento · U = laptop de bajo consumo.">K</button>
+  </div>
+  <div class="deco-fila">
+    <span class="deco-marca">AMD</span>
+    <button class="seg " data-titulo="Marca" data-texto="Ryzen es la familia de procesadores para PC de AMD.">Ryzen</button>
+    <button class="seg " data-titulo="Gama" data-texto="3 = básica · 5 = media · 7 = alta · 9 = tope de gama.">7</button>
+    <button class="seg acento" data-titulo="Generación" data-texto="El primer número del modelo indica la serie: 7 = serie 7000.">7</button>
+    <button class="seg " data-titulo="Modelo" data-texto="Un número mayor indica más rendimiento dentro de la serie.">800</button>
+    <button class="seg acento" data-titulo="Sufijo" data-texto="X3D = memoria caché 3D extra, muy buena para juegos · G = gráficos integrados más potentes · X = alto rendimiento.">X3D</button>
+  </div>
+  <div class="figura-info" aria-live="polite"><strong>Elige una parte</strong><p>El nombre de un procesador no es al azar: cada número y letra te dice algo.</p></div>
+</div>
+<div class="figura">
+  <p class="deco-titulo">Núcleos e hilos: más manos para trabajar</p>
+  <div class="nucleos">
+    <div class="nucleos-caja"><h4>4 núcleos / 4 hilos</h4><div class="nucleos-grid" style="--n:4"><span class="nucleo"><i></i></span><span class="nucleo"><i></i></span><span class="nucleo"><i></i></span><span class="nucleo"><i></i></span></div></div>
+    <div class="nucleos-caja"><h4>8 núcleos / 16 hilos</h4><div class="nucleos-grid" style="--n:8"><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span><span class="nucleo"><i></i><i></i></span></div></div>
+  </div>
+  <p class="figura-texto">Cada núcleo es un "cerebro" independiente. Con <strong>Hyper-Threading</strong> (Intel) o <strong>SMT</strong> (AMD), un núcleo atiende dos tareas (hilos) a la vez.</p>
+</div>
+    </section>
+
+    <section class="seccion">
+      <h2>Qué debes revisar</h2>
+      <dl class="lista-revisar">
+        <div class="fila"><dt>Núcleos e hilos</dt><dd>Indican cuántas tareas puede procesar al mismo tiempo.</dd></div>
+        <div class="fila"><dt>Frecuencia (GHz)</dt><dd>Es la velocidad de trabajo. Se indica la frecuencia base y la turbo (máxima).</dd></div>
+        <div class="fila"><dt>Memoria caché</dt><dd>Memoria interna muy rápida (L1, L2 y L3) que reduce la espera de datos.</dd></div>
+        <div class="fila"><dt>TDP / consumo (W)</dt><dd>Indica cuánto calor genera. Sirve para elegir el disipador y la fuente.</dd></div>
+        <div class="fila"><dt>Socket</dt><dd>Debe coincidir con el de la placa madre.</dd></div>
+      </dl>
+    </section>
+
+    <aside class="dato-clave">
+      <strong>Dato clave</strong>
+      <p>En Intel, la letra «F» al final del modelo (por ejemplo, Core i5-14400F) indica que no tiene gráficos integrados. Sin tarjeta gráfica dedicada, ese equipo no dará imagen.</p>
+    </aside>
+
+    <nav class="nav-componentes" aria-label="Navegación entre componentes">
+      <a class="boton-secundario" href="placa-madre.html">&larr; Placa madre</a>
+      <a class="boton-primario" href="memoria-ram.html">Memoria RAM &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>Instituto Tecnológico Neurocode · Soporte y mantenimiento de PC y laptops</p>
+  </footer>
+
+  <script src="animaciones.js"></script>
+</body>
+</html>
