@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidores y Active Directory</title>
+<meta name="claude:search" content="Página introductoria para clase sobre servidores y Active Directory. Muestra una animación interactiva cliente-servidor, los tipos de servidor más comunes, el hardware de un rack, un árbol de dominio explorable y un mini cuestionario. Diseño elegante en blanco, azul oscuro y amarillo oscuro, al estilo de un material didáctico de redes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday: material de clase, calmado y profesional, poco texto por bloque
+   IDEA   la sala de servidores vista por un docente: racks, cables y un directorio
+   PICTURE el viaje de una petición del cliente al servidor, animado y controlable
+   COLOUR blanco de fondo, azul oscuro como superficie secundaria, amarillo oscuro como acento
+   TYPE   Outfit para títulos + Inter para el texto
+   LAYOUT título arriba y diagrama ancho debajo; secciones en bandas; en móvil todo apilado */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f6fa;--navy:#0f2547;--navy2:#1a3a6e;--line:#dfe4ee;--ink:#0d1626;--mut:#56627a;--gold:#c9a227;--goldt:#8f6b07}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--goldt)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.gold{color:var(--goldt)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Outfit;font-size:17px;white-space:nowrap;margin-right:auto;color:var(--navy)}
+nav b span{color:var(--goldt)}
+nav a{color:var(--mut);text-decoration:none;font-size:15px;white-space:nowrap;padding:6px 2px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a:focus-visible{color:var(--navy);border-color:var(--gold)}
+nav a.home{margin-right:auto;padding:0;border:0}
+/* hero */
+.hero{background:radial-gradient(ellipse at 75% 0%,#e8eef9 0%,transparent 60%),var(--bg)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.stage{background:linear-gradient(180deg,#0f2547,#0a1a35);border-radius:18px;padding:18px 18px 0;overflow:hidden;box-shadow:0 18px 40px -24px rgba(15,37,71,.6)}
+.stage svg{display:block;width:100%;height:auto}
+.names{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;color:#9fb0cc;font-size:14px;padding:4px 0 14px}
+.names b{display:block;color:#fff;font:600 16px Outfit}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:500 15px Inter;color:var(--navy);background:#fff;border:1px solid #c5cfe0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.btn:hover{border-color:var(--navy);background:#eef2f9}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:active{transform:scale(.97)}
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.msg small{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
+.msg .req{color:var(--goldt);font-weight:500}
+.msg .res{color:var(--navy2);font-weight:500}
+.port{display:inline-block;font-size:13px;background:#fbf3dc;border:1px solid #ecd9a0;border-radius:6px;padding:1px 8px;color:var(--goldt);white-space:nowrap}
+/* tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px -20px rgba(15,37,71,.5)}
+.card svg{width:40px;height:40px;margin-bottom:10px}
+.card p{color:var(--mut);font-size:15px;margin:8px 0 12px}
+.card .ex{font-size:14px;color:var(--ink)}
+/* qué es */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.analog{border-left:3px solid var(--gold);background:#fff;padding:16px 20px;border-radius:0 12px 12px 0;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact h3{font-size:17px;margin-bottom:4px}
+.fact p{color:var(--mut);font-size:15px;margin:0}
+/* hardware */
+.rack{max-width:340px;margin:0 auto}
+.rack svg{width:100%;height:auto;display:block}
+.led{animation:blink 1.6s infinite}
+.led.b{animation-duration:2.3s}
+.led.c{animation-duration:.9s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.parts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.parts li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.parts b{font-family:Outfit;color:var(--navy);font-weight:600}
+.parts span{color:var(--mut);font-size:15px}
+.table{overflow-x:auto;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:600 15px Outfit;color:#fff;background:var(--navy)}
+td:first-child{font-weight:600;white-space:nowrap;color:var(--navy)}
+/* AD */
+.adgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.tree{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:1px dashed #b7c3d8}
+.tree>ul{padding-left:0;border:0}
+.tree li{margin:6px 0}
+.node{display:inline-flex;align-items:center;gap:8px;font:500 15px Inter;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 10px;min-height:40px;cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.node:hover{background:#e6ebf4}
+.node:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.node.on{background:#fff;border-color:var(--gold);box-shadow:0 4px 12px -6px rgba(15,37,71,.4)}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.k-forest{background:#6a4fe0}.k-domain{background:var(--gold)}.k-dc{background:#d4573a}.k-ou{background:#2f7ae5}.k-user{background:#2fae84}.k-group{background:#b955bd}.k-pc{background:#7c879b}.k-gpo{background:#e0a800}
+.detail{position:sticky;top:84px;background:linear-gradient(180deg,#0f2547,#0b1c38);color:#fff;border-radius:16px;padding:24px;min-height:260px;box-shadow:0 18px 40px -24px rgba(15,37,71,.6)}
+.detail .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#9fb0cc;margin-bottom:10px}
+.detail h3{font-size:24px;margin-bottom:10px;color:#fff}
+.detail p{color:#d6deeb}
+.detail .gold{color:#e2bd45}
+.detail .eg{font-size:14px;color:#b5c2d8;border-top:1px solid #2a4775;padding-top:12px;margin-top:14px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px;position:relative}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:22px;height:2px;background:linear-gradient(90deg,var(--gold),var(--navy2))}
+.stop{position:relative;text-align:center}
+.stop i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:#fff;border:2px solid var(--gold);font:700 17px Outfit;font-style:normal;color:var(--goldt);transition:background .3s,color .3s}
+.stop.act i{background:var(--navy);border-color:var(--navy);color:#fff}
+.stop h3{font-size:16px;margin-bottom:4px}
+.stop p{color:var(--mut);font-size:14px}
+/* quiz */
+.quiz{max-width:760px;margin:28px auto 0}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.q h3{font-size:17px;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{font:15px Inter;text-align:left;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:focus-visible{outline:2px solid var(--gold)}
+.opt.ok{background:#e3f6ee;border-color:#2fae84}
+.opt.bad{background:#fbe6e6;border-color:#d05050}
+.opt:disabled{cursor:default}
+.why{font-size:14px;color:var(--mut);margin-top:10px;min-height:1em}
+.score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font:600 18px Outfit;color:var(--navy)}
+footer{padding:32px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:820px){.hero .top,.two,.adgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
+@media(max-width:600px){.log,.facts{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);text-align:left}.route::before{left:22px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.stop{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;text-align:left}.stop i{margin:0}.parts li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:8px 6px}.names{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="home" href="../index.html" title="Volver al inicio"><b>← Aula <span>TI</span></b></a>
+  <a href="#que-es">¿Qué es?</a>
+  <a href="#tipos">Tipos</a>
+  <a href="#hardware">Hardware</a>
+  <a href="#active-directory">Active Directory</a>
+  <a href="#repaso">Repaso</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div class="top">
+    <h1>Servidores: las máquinas que <span class="gold">responden</span> a toda la red</h1>
+    <p class="lead">Cada vez que abres una página, guardas un archivo en la red o inicias sesión en la escuela, un servidor recibe tu petición y te contesta. Elige un servicio y mira el viaje.</p>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 900 330" role="img" aria-label="Diagrama: un cliente envía una petición por la red a un servidor y recibe la respuesta">
+      <defs>
+        <linearGradient id="gScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a8f"/><stop offset="1" stop-color="#0f2a55"/></linearGradient>
+        <linearGradient id="gRack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2333"/><stop offset="1" stop-color="#0e141f"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <!-- cable -->
+      <path id="wire" d="M215,205 C300,205 340,200 405,200 L495,200 C560,200 600,175 668,175" fill="none" stroke="#22406f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M215,205 C300,205 340,200 405,200 L495,200 C560,200 600,175 668,175" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="4 10" opacity=".5"/>
+      <!-- cliente: laptop -->
+      <ellipse cx="135" cy="268" rx="110" ry="10" fill="#000" opacity=".5"/>
+      <rect x="45" y="105" width="170" height="118" rx="10" fill="#1a2333"/>
+      <rect x="55" y="115" width="150" height="98" rx="5" fill="url(#gScr)"/>
+      <rect x="68" y="130" width="80" height="8" rx="4" fill="#c9a227" opacity=".8"/>
+      <rect x="68" y="146" width="120" height="6" rx="3" fill="#7fa6e6" opacity=".5"/>
+      <rect x="68" y="158" width="100" height="6" rx="3" fill="#7fa6e6" opacity=".5"/>
+      <rect x="68" y="170" width="110" height="6" rx="3" fill="#7fa6e6" opacity=".5"/>
+      <path d="M25,223 H235 L222,262 H38 Z" fill="#232e42"/>
+      <path d="M25,223 H235 L233,229 H27 Z" fill="#3a4862"/>
+      <!-- switch -->
+      <ellipse cx="450" cy="236" rx="70" ry="8" fill="#000" opacity=".5"/>
+      <rect x="390" y="182" width="120" height="40" rx="6" fill="#1a2333" stroke="#2c3e5e"/>
+      <g id="sw"></g>
+      <!-- servidor: rack -->
+      <ellipse cx="745" cy="310" rx="100" ry="10" fill="#000" opacity=".55"/>
+      <rect x="668" y="40" width="154" height="266" rx="8" fill="url(#gRack)" stroke="#2c3e5e"/>
+      <rect x="668" y="40" width="6" height="266" fill="#2c3e5e"/>
+      <g id="units"></g>
+      <!-- paquetes -->
+      <circle id="pkGlow" r="14" fill="#e2bd45" filter="url(#glow)" opacity="0"/>
+      <circle id="pk" r="7" fill="#e2bd45" opacity="0"/>
+    </svg>
+    <div class="names"><div><b>Cliente</b>pide</div><div><b>Red</b>transporta</div><div><b>Servidor</b>responde</div></div>
+  </div>
+
+  <div class="ctrl" id="ctrl" role="group" aria-label="Elegir servicio"></div>
+  <div class="log">
+    <div class="msg"><small>El cliente pide</small><span class="req" id="req">—</span></div>
+    <div class="msg"><small>El servidor responde</small><span class="res" id="res">—</span> <span class="port" id="port"></span></div>
+  </div>
+</div></header>
+
+<section class="band alt" id="que-es"><div class="wrap two">
+  <div>
+    <h2>¿Qué es un servidor?</h2>
+    <p class="lead">Un servidor es una computadora (o un programa) que ofrece un servicio a otras computadoras llamadas clientes. Está encendido todo el día, esperando peticiones.</p>
+    <div class="analog"><b class="gold">Piénsalo como un restaurante.</b> Tú (cliente) haces un pedido, el mesero (la red) lo lleva a la cocina (servidor) y vuelve con tu platillo (la respuesta).</div>
+  </div>
+  <div class="facts">
+    <div class="fact"><h3>Siempre disponible</h3><p>Funciona 24/7; por eso usa fuentes de poder y discos de respaldo.</p></div>
+    <div class="fact"><h3>Atiende a muchos</h3><p>Responde a cientos o miles de clientes al mismo tiempo.</p></div>
+    <div class="fact"><h3>Centraliza</h3><p>Datos, usuarios y permisos viven en un solo lugar fácil de administrar.</p></div>
+    <div class="fact"><h3>Software, no solo hardware</h3><p>"Servidor" también es el programa que da el servicio, como Apache o IIS.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="tipos"><div class="wrap">
+  <h2>Un servidor para cada tarea</h2>
+  <p class="lead">Una misma máquina puede dar varios servicios, pero cada servicio tiene un trabajo concreto y un puerto por donde escucha.</p>
+  <div class="grid" id="types"></div>
+</div></section>
+
+<section class="band alt" id="hardware"><div class="wrap">
+  <h2>¿Por dentro es diferente a una PC?</h2>
+  <p class="lead">Las piezas son parecidas, pero pensadas para no detenerse nunca.</p>
+  <div class="two" style="margin-top:28px">
+    <div class="rack"><svg viewBox="0 0 300 380" id="rackSvg" role="img" aria-label="Rack con varios servidores y luces de actividad"></svg></div>
+    <ul class="parts">
+      <li><b>Procesador</b><span>Muchos núcleos (incluso dos CPU) para atender a muchos usuarios a la vez.</span></li>
+      <li><b>Memoria RAM</b><span>Mucha capacidad y tipo ECC, que detecta y corrige errores.</span></li>
+      <li><b>Discos y RAID</b><span>Varios discos trabajando juntos: si uno falla, los datos siguen a salvo.</span></li>
+      <li><b>Fuente doble</b><span>Dos fuentes de poder: si una se daña, la otra mantiene el equipo encendido.</span></li>
+      <li><b>Red</b><span>Varias tarjetas de red rápidas para no saturarse.</span></li>
+      <li><b>Sistema operativo</b><span>Windows Server o Linux (Ubuntu Server, Red Hat, Debian).</span></li>
+    </ul>
+  </div>
+  <div class="table">
+    <table>
+      <thead><tr><th>Formato</th><th>Cómo es</th><th>Dónde se usa</th></tr></thead>
+      <tbody>
+        <tr><td>Torre</td><td>Parecido a una PC grande, de pie.</td><td>Oficinas y escuelas pequeñas.</td></tr>
+        <tr><td>Rack</td><td>Delgado, se atornilla en un gabinete (medido en "U").</td><td>Salas de servidores y centros de datos.</td></tr>
+        <tr><td>Blade</td><td>Tarjetas muy delgadas que comparten un chasis.</td><td>Empresas grandes con mucha densidad.</td></tr>
+        <tr><td>Virtual / nube</td><td>Un servidor "dentro" de otro, o rentado en internet.</td><td>Azure, AWS, Google Cloud, laboratorios.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="active-directory"><div class="wrap">
+  <h2>Active Directory: la agenda de toda la red</h2>
+  <p class="lead">Active Directory (AD) es el servicio de Microsoft que guarda quién es quién en una organización: usuarios, equipos, grupos y permisos. Es como la recepción de un edificio con la lista de quién puede entrar a cada piso. Toca cada elemento del árbol para conocerlo.</p>
+
+  <div class="adgrid">
+    <div class="tree" id="tree"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+
+  <h3 style="margin-top:56px;font-size:24px">¿Qué pasa cuando inicias sesión en un dominio?</h3>
+  <div class="route" id="route">
+    <div class="stop"><i>1</i><div><h3>Escribes usuario y contraseña</h3><p>En una PC que pertenece al dominio.</p></div></div>
+    <div class="stop"><i>2</i><div><h3>La PC busca al controlador</h3><p>Pregunta al DNS dónde está el DC.</p></div></div>
+    <div class="stop"><i>3</i><div><h3>El DC verifica</h3><p>Con Kerberos comprueba tu identidad y te da un "ticket".</p></div></div>
+    <div class="stop"><i>4</i><div><h3>Se aplican tus reglas</h3><p>Llegan las GPO y accedes a tus carpetas e impresoras.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="repaso"><div class="wrap">
+  <h2>Repaso rápido</h2>
+  <p class="lead">Cinco preguntas para comprobar lo aprendido.</p>
+  <div class="quiz" id="quiz"></div>
+  <div class="quiz score"><span id="score">Aciertos: 0 de 5</span><button class="btn" id="reset">Reiniciar</button></div>
+</div></section>
+
+<footer>Material introductorio de servidores y Active Directory · Los nombres de usuarios y equipos del árbol son de ejemplo.</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const ic = {
+  web:'<circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5 5 25 0 30M20 5c-5 5-5 25 0 30"/>',
+  file:'<path d="M6 11h10l3 4h15v17H6z"/>',
+  mail:'<rect x="5" y="9" width="30" height="22" rx="2"/><path d="M5 11l15 11 15-11"/>',
+  dns:'<rect x="6" y="6" width="28" height="10" rx="2"/><rect x="6" y="24" width="28" height="10" rx="2"/><path d="M20 16v8"/>',
+  dhcp:'<circle cx="20" cy="20" r="5"/><path d="M20 5v6M20 29v6M5 20h6M29 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4"/>',
+  db:'<ellipse cx="20" cy="9" rx="13" ry="4"/><path d="M7 9v22c0 2 6 4 13 4s13-2 13-4V9M7 20c0 2 6 4 13 4s13-2 13-4"/>',
+  print:'<rect x="11" y="5" width="18" height="9"/><rect x="5" y="14" width="30" height="13" rx="2"/><rect x="11" y="23" width="18" height="12"/>',
+  ad:'<circle cx="20" cy="11" r="5"/><circle cx="9" cy="29" r="4"/><circle cx="31" cy="29" r="4"/><path d="M20 16v6M9 25l11-3 11 3"/>'
+};
+const svgIc = k => `<svg viewBox="0 0 40 40" fill="none" stroke="#a8820f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>`;
+
+/* ---------- simulador cliente-servidor ---------- */
+const flows = [
+  {k:'web', n:'Página web', req:'"Muéstrame la página de la escuela"', res:'Envía el HTML, imágenes y estilos', port:'HTTPS 443'},
+  {k:'file', n:'Archivo', req:'"Abre la carpeta Tareas"', res:'Revisa permisos y entrega el archivo', port:'SMB 445'},
+  {k:'mail', n:'Correo', req:'"Envía este correo al profe"', res:'Recibe el mensaje y lo entrega al buzón', port:'SMTP 587'},
+  {k:'dns', n:'DNS', req:'"¿Cuál es la IP de google.com?"', res:'Contesta con la dirección IP', port:'DNS 53'},
+  {k:'dhcp', n:'DHCP', req:'"Acabo de conectarme, necesito una IP"', res:'Asigna IP, puerta de enlace y DNS', port:'DHCP 67'}
+];
+const wire = $('#wire'), pk = $('#pk'), glow = $('#pkGlow');
+const L = wire.getTotalLength();
+let cur = 0, auto = true, anim = 0, timer = 0;
+
+$('#sw').innerHTML = Array.from({length:8},(_,i)=>`<rect x="${400+i*13}" y="194" width="9" height="7" rx="1" fill="#0b1220"/><circle class="led ${['','b','c'][i%3]}" cx="${404+i*13}" cy="210" r="2" fill="${i%2?'#3c8dff':'#5fd1a8'}"/>`).join('');
+$('#units').innerHTML = Array.from({length:7},(_,i)=>{const y=52+i*36;return `<rect x="680" y="${y}" width="130" height="28" rx="3" fill="#141c2b" stroke="#26344f"/><rect x="690" y="${y+9}" width="60" height="4" rx="2" fill="#26344f"/><rect x="690" y="${y+16}" width="40" height="4" rx="2" fill="#26344f"/><circle class="led ${['','b','c'][i%3]}" cx="790" cy="${y+14}" r="3" fill="${i===3?'#e2bd45':'#5fd1a8'}"/><circle class="led c" cx="800" cy="${y+14}" r="3" fill="#3c8dff"/>`}).join('');
+
+$('#ctrl').innerHTML = flows.map((f,i)=>`<button class="btn" id="svc-${f.k}" data-i="${i}">${f.n}</button>`).join('');
+
+function travel(from, to, color, ms){
+  return new Promise(done=>{
+    if(reduce){done();return}
+    const t0 = performance.now();
+    pk.setAttribute('fill',color); glow.setAttribute('fill',color);
+    pk.setAttribute('opacity',1); glow.setAttribute('opacity',.7);
+    const step = now=>{
+      const t = Math.min(1,(now-t0)/ms), e = t<.5?2*t*t:1-((-2*t+2)**2)/2;
+      const p = wire.getPointAtLength(L*(from+(to-from)*e));
+      pk.setAttribute('cx',p.x); pk.setAttribute('cy',p.y);
+      glow.setAttribute('cx',p.x); glow.setAttribute('cy',p.y);
+      if(t<1) anim = requestAnimationFrame(step); else {pk.setAttribute('opacity',0);glow.setAttribute('opacity',0);done()}
+    };
+    anim = requestAnimationFrame(step);
+  });
+}
+let run = 0;
+async function play(i){
+  const id = ++run; cancelAnimationFrame(anim); cur = i;
+  const f = flows[i];
+  document.querySelectorAll('#ctrl .btn').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  $('#req').textContent = f.req; $('#res').textContent = 'Esperando…'; $('#port').textContent = '';
+  await travel(0,1,'#e2bd45',1400); if(id!==run) return;
+  $('#res').textContent = f.res; $('#port').textContent = 'Puerto ' + f.port;
+  await travel(1,0,'#7fb0ff',1400); if(id!==run) return;
+  if(auto && !reduce){ clearTimeout(timer); timer = setTimeout(()=>play((cur+1)%flows.length),2200) }
+}
+$('#ctrl').addEventListener('click',e=>{const b=e.target.closest('.btn'); if(!b) return; auto=false; clearTimeout(timer); play(+b.dataset.i)});
+play(0);
+
+/* ---------- tipos ---------- */
+const types = [
+  {k:'web', n:'Servidor web', d:'Guarda y entrega páginas y aplicaciones web.', ex:'Apache, Nginx, IIS', p:'80 / 443'},
+  {k:'file', n:'Servidor de archivos', d:'Carpetas compartidas con permisos por usuario o grupo.', ex:'Windows Server, Samba', p:'445'},
+  {k:'mail', n:'Servidor de correo', d:'Envía, recibe y guarda los correos de la organización.', ex:'Exchange, Postfix', p:'25 / 587 / 993'},
+  {k:'dns', n:'Servidor DNS', d:'Traduce nombres (escuela.edu) a direcciones IP.', ex:'Windows DNS, BIND', p:'53'},
+  {k:'dhcp', n:'Servidor DHCP', d:'Reparte direcciones IP automáticamente a cada equipo.', ex:'Windows DHCP, ISC', p:'67 / 68'},
+  {k:'db', n:'Base de datos', d:'Almacena información organizada que usan las aplicaciones.', ex:'SQL Server, MySQL', p:'1433 / 3306'},
+  {k:'print', n:'Servidor de impresión', d:'Administra las impresoras y la cola de impresión.', ex:'Windows Print Server, CUPS', p:'631 / 9100'},
+  {k:'ad', n:'Controlador de dominio', d:'Ejecuta Active Directory: usuarios, equipos y permisos.', ex:'Windows Server (AD DS)', p:'88 / 389'}
+];
+$('#types').innerHTML = types.map(t=>`<article class="card">${svgIc(t.k)}<h3>${t.n}</h3><p>${t.d}</p><div class="ex">${t.ex}</div><div style="margin-top:8px"><span class="port">Puerto ${t.p}</span></div></article>`).join('');
+
+/* ---------- rack ---------- */
+{
+  let s = '<defs><linearGradient id="rk" x1="0" x2="1"><stop offset="0" stop-color="#1a2333"/><stop offset="1" stop-color="#0d131e"/></linearGradient></defs>';
+  s += '<ellipse cx="150" cy="368" rx="130" ry="10" fill="#000" opacity=".6"/><rect x="30" y="10" width="240" height="350" rx="10" fill="url(#rk)" stroke="#2c3e5e"/>';
+  const lbl = ['Switch','Servidor web','Archivos','Controlador de dominio','Base de datos','Respaldo','UPS'];
+  lbl.forEach((n,i)=>{
+    const y = 26 + i*47, h = i===6?44:38;
+    s += `<rect x="44" y="${y}" width="212" height="${h}" rx="4" fill="${i===3?'#10264a':'#141c2b'}" stroke="${i===3?'#c9a227':'#26344f'}"/>`;
+    s += `<text x="58" y="${y+h/2+5}" fill="${i===3?'#e2bd45':'#9aa6ba'}" font-family="Inter" font-size="13">${n}</text>`;
+    for(let j=0;j<3;j++) s += `<circle class="led ${['','b','c'][(i+j)%3]}" cx="${222+j*11}" cy="${y+h/2}" r="3" fill="${j===2?'#3c8dff':'#5fd1a8'}"/>`;
+  });
+  $('#rackSvg').innerHTML = s;
+}
+
+/* ---------- árbol AD ---------- */
+const info = {
+  forest:{t:'Bosque',n:'Bosque escuela.local',d:'Es el nivel más alto de Active Directory. Agrupa uno o más dominios que confían entre sí y comparten el mismo esquema.',e:'Una universidad con varios campus podría tener un bosque con un dominio por campus.'},
+  domain:{t:'Dominio',n:'escuela.local',d:'Es el límite de administración: todos los usuarios y equipos que comparten la misma base de datos de AD y las mismas reglas de seguridad.',e:'Al "unir una PC al dominio", esa PC empieza a obedecer al dominio escuela.local.'},
+  dc:{t:'Controlador de dominio',n:'DC01',d:'Es el servidor que ejecuta Active Directory. Guarda la base de datos, verifica contraseñas y entrega permisos. Se recomienda tener al menos dos.',e:'Si DC01 se apaga y hay un DC02, los usuarios siguen iniciando sesión.'},
+  ou:{t:'Unidad organizativa (OU)',n:'',d:'Es una carpeta para ordenar objetos dentro del dominio. Sirve para delegar tareas y aplicar políticas a un conjunto de usuarios o equipos.',e:'Separar Docentes y Estudiantes permite darles reglas distintas.'},
+  user:{t:'Cuenta de usuario',n:'',d:'Representa a una persona. Tiene nombre de inicio de sesión, contraseña y datos como correo o departamento.',e:'Con una sola cuenta, el usuario entra a cualquier PC del dominio.'},
+  group:{t:'Grupo',n:'',d:'Reúne usuarios para dar permisos de una sola vez, en lugar de uno por uno.',e:'Dar acceso a la carpeta "Calificaciones" al grupo G_Docentes y no a cada profesor.'},
+  pc:{t:'Cuenta de equipo',n:'',d:'Cada computadora unida al dominio también tiene su cuenta en AD, para que el dominio la reconozca y la administre.',e:'Las PCs del laboratorio reciben las mismas reglas automáticamente.'},
+  gpo:{t:'Directiva de grupo (GPO)',n:'',d:'Es un conjunto de reglas que se aplica automáticamente a usuarios o equipos de una OU: fondos de pantalla, contraseñas, programas, restricciones.',e:'Bloquear el Panel de control para todas las cuentas de Estudiantes.'}
+};
+const tree = {k:'forest',n:'Bosque escuela.local',c:[
+  {k:'domain',n:'Dominio escuela.local',c:[
+    {k:'dc',n:'DC01 · Controlador de dominio'},
+    {k:'ou',n:'OU Docentes',c:[{k:'user',n:'Ana Pérez'},{k:'user',n:'Luis Gómez'},{k:'group',n:'G_Docentes'}]},
+    {k:'ou',n:'OU Estudiantes',c:[{k:'gpo',n:'GPO Restricciones de alumno'},{k:'user',n:'María López'},{k:'group',n:'G_Estudiantes'}]},
+    {k:'ou',n:'OU Equipos',c:[{k:'pc',n:'LAB-PC01'},{k:'pc',n:'LAB-PC02'}]}
+  ]}
+]};
+let nid = 0;
+const renderNode = x => { const id = 'n'+(nid++); x.id = id;
+  return `<li><button class="node" id="${id}" data-k="${x.k}" data-n="${x.n}"><span class="dot k-${x.k}"></span>${x.n}</button>${x.c?`<ul>${x.c.map(renderNode).join('')}</ul>`:''}</li>`; };
+$('#tree').innerHTML = `<ul>${renderNode(tree)}</ul>`;
+function show(btn){
+  document.querySelectorAll('.node').forEach(b=>b.classList.toggle('on',b===btn));
+  const i = info[btn.dataset.k], d = $('#detail');
+  d.innerHTML = `<div class="tag"><span class="dot k-${btn.dataset.k}"></span></div><h3></h3><p></p><div class="eg"><b class="gold">Ejemplo: </b><span></span></div>`;
+  d.querySelector('.tag').append(i.t);
+  d.querySelector('h3').textContent = btn.dataset.n;
+  d.querySelector('p').textContent = i.d;
+  d.querySelector('.eg span').textContent = i.e;
+}
+$('#tree').addEventListener('click',e=>{const b=e.target.closest('.node'); if(b) show(b)});
+show(document.querySelector('.node[data-k="domain"]'));
+
+/* ruta de inicio de sesión: se ilumina paso a paso */
+const stops = [...document.querySelectorAll('.stop')];
+let si = 0;
+const lit = ()=>{ stops.forEach((s,i)=>s.classList.toggle('act',i===si)); si=(si+1)%stops.length };
+lit(); if(!reduce) setInterval(lit,1800);
+
+/* ---------- quiz ---------- */
+const qs = [
+  {q:'¿Qué hace un servidor?', o:['Solo guarda juegos','Ofrece servicios a otras computadoras','Reemplaza al router'], a:1, w:'Un servidor atiende peticiones de los clientes: páginas, archivos, correo, etc.'},
+  {q:'¿Qué servidor traduce "escuela.edu" a una dirección IP?', o:['DHCP','DNS','Correo'], a:1, w:'El DNS funciona como la agenda de contactos de internet.'},
+  {q:'¿Qué servidor asigna direcciones IP automáticamente?', o:['DHCP','Web','Impresión'], a:0, w:'DHCP reparte IP, puerta de enlace y DNS a cada equipo que se conecta.'},
+  {q:'En Active Directory, ¿qué sirve para ordenar usuarios y equipos y aplicarles reglas?', o:['Bosque','Unidad organizativa (OU)','Puerto'], a:1, w:'Las OU son carpetas dentro del dominio a las que se vinculan GPO.'},
+  {q:'¿Qué servidor verifica tu contraseña al iniciar sesión en el dominio?', o:['Controlador de dominio','Servidor de archivos','Servidor web'], a:0, w:'El controlador de dominio ejecuta AD y valida tu identidad con Kerberos.'}
+];
+let ok = 0;
+function quiz(){
+  ok = 0; $('#score').textContent = 'Aciertos: 0 de 5';
+  $('#quiz').innerHTML = qs.map((x,i)=>`<div class="q" id="q${i}"><h3>${i+1}. ${x.q}</h3><div class="opts">${x.o.map((o,j)=>`<button class="opt" id="q${i}o${j}" data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="why"></div></div>`).join('');
+}
+$('#quiz').addEventListener('click',e=>{
+  const b = e.target.closest('.opt'); if(!b) return;
+  const x = qs[b.dataset.q], box = b.closest('.q');
+  box.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true; if(j===x.a) o.classList.add('ok')});
+  if(+b.dataset.j===x.a) ok++; else b.classList.add('bad');
+  box.querySelector('.why').textContent = (+b.dataset.j===x.a?'¡Correcto! ':'Casi. ') + x.w;
+  $('#score').textContent = `Aciertos: ${ok} de 5`;
+});
+$('#reset').addEventListener('click',quiz);
+quiz();
+}
+</script>
+</body>
+</html>
